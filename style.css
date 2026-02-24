@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0A0A1A;
+    overflow: hidden;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#gameCanvas {
+    display: block;
+    background: #0A0A1A;
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#progress-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF0066, #00FFFF);
+    border-radius: 4px;
+    transition: width 0.1s ease;
+}
+
+#progress-text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 15px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-shadow: 0 0 10px #FF0066;
+}
+
+#attempt-counter {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 0 10px #FF0066;
+    pointer-events: auto;
+}
+
+#pause-btn {
+    background: rgba(255, 0, 102, 0.3);
+    border: 2px solid #FF0066;
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: all 0.3s ease;
+}
+
+#pause-btn:hover {
+    background: rgba(255, 0, 102, 0.6);
+    box-shadow: 0 0 20px #FF0066;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#pause-menu, #death-screen, #complete-screen, #start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(10, 10, 26, 0.9);
+    z-index: 100;
+}
+
+.menu-content, .death-content, .complete-content, .start-content {
+    text-align: center;
+    color: #fff;
+}
+
+.menu-content h2, .death-content h2, .complete-content h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 30px #FF0066;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.start-content h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    background: linear-gradient(180deg, #FF0066, #00FFFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.subtitle {
+    font-size: 24px;
+    color: #00FFFF;
+    margin-bottom: 40px;
+    letter-spacing: 4px;
+}
+
+.controls-info {
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#play-btn, #resume-btn, #restart-btn, #retry-btn, #replay-btn {
+    background: linear-gradient(135deg, #FF0066, #FF00FF);
+    border: none;
+    color: #fff;
+    padding: 15px 50px;
+    font-size: 24px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+#play-btn {
+    font-size: 28px;
+    padding: 20px 60px;
+}
+
+#play-btn:hover, #resume-btn:hover, #restart-btn:hover, #retry-btn:hover, #replay-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #FF0066;
+}
+
+#death-percent {
+    font-size: 72px;
+    font-weight: 900;
+    color: #FF0066;
+    text-shadow: 0 0 30px #FF0066;
+    margin-bottom: 30px;
+}
+
+.complete-content h1 {
+    color: #00FFFF;
+}
+
+.complete-content .stats p {
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.complete-content .stats span {
+    color: #FF0066;
+    font-weight: 700;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 20px #FF0066, 0 0 40px #FF0066;
+        filter: brightness(1);
+    }
+    to {
+        text-shadow: 0 0 40px #00FFFF, 0 0 60px #00FFFF;
+        filter: brightness(1.2);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
